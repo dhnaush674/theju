@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Pula Thejasri | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f9f7f3 0%, #f0ede8 100%);
+            color: #2c3e2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* soft color palette */
+        :root {
+            --bg-soft: #fffef7;
+            --card-soft: #ffffffdd;
+            --accent-moss: #6b8c5c;
+            --accent-sage: #9bbf8f;
+            --text-dark: #2c3e2f;
+            --text-light: #5a6e5a;
+            --shadow-sm: 0 12px 28px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+            --shadow-hover: 0 24px 40px rgba(0,0,0,0.08);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* animations */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes softGlow {
+            0% { box-shadow: 0 0 0 0 rgba(107,140,92,0.2); }
+            50% { box-shadow: 0 0 0 10px rgba(107,140,92,0); }
+            100% { box-shadow: 0 0 0 0 rgba(107,140,92,0); }
+        }
+
+        .animate {
+            animation: fadeUp 0.7s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* header & photo */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            background: var(--bg-soft);
+            border-radius: 3rem;
+            padding: 2rem;
+            backdrop-filter: blur(2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-info h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #3a5e3a, #6b8c5c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.2rem 0 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-details span {
+            background: #eef3e9;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+        }
+
+        .photo-frame {
+            width: 170px;
+            height: 170px;
+            background: #e1edd9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            animation: softGlow 3s infinite;
+        }
+
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #cbdcc1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #4d6e3e;
+            overflow: hidden;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* cards */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            border-left: 6px solid var(--accent-moss);
+            padding-left: 1rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: var(--card-soft);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+            border: 1px solid #ffffff70;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            background: #fffffffa;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: #e9f0e5;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin: 0.3rem 0.3rem 0 0;
+            color: #2d4727;
+        }
+
+        .project-card {
+            background: #fefcf7;
+            border-left: 5px solid var(--accent-sage);
+        }
+
+        .education-item {
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #cfdec6;
+        }
+
+        .education-item strong {
+            color: var(--accent-moss);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            border-top: 1px solid #dde5d6;
+        }
+
+        @media (max-width: 720px) {
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-info h1 { font-size: 2rem; }
+            .contact-details { justify-content: center; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero animate">
+            <div class="hero-info">
+                <h1>PULA THEJASRI</h1>
+                <div class="contact-details">
+                    <span><i class="fas fa-envelope"></i> thejasripula@gmail.com</span>
+                    <span><i class="fas fa-phone-alt"></i> +91 9676001467</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Tirupati, Andhra Pradesh</span>
+                </div>
+                <p style="margin-top: 16px; max-width: 500px; color: var(--text-light);">
+                    Dedicated & hardworking individual looking for a challenging role to start my professional journey.
+                </p>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-placeholder" id="profilePhotoContainer">
+                    <i class="fas fa-user-circle" style="font-size: 100px; color: #85a56d;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Objective -->
+        <div class="card animate delay-1" style="background: #ffffffcc; margin-bottom: 1rem;">
+            <h3 style="display: flex; align-items: center; gap: 10px;"><i class="fas fa-bullseye" style="color: var(--accent-moss);"></i> Career Objective</h3>
+            <p style="margin-top: 12px;">A dedicated and hardworking individual looking for a challenging role to start my professional journey in a dynamic and reputable organization, where I can utilize my technical and management skills to contribute to the company’s growth while continuously enhancing my knowledge in emerging technologies.</p>
+        </div>
+
+        <!-- Technical Skills + Soft Skills -->
+        <div class="grid-2">
+            <div class="card animate delay-2">
+                <h3><i class="fas fa-code"></i> Technical Skills</h3>
+                <div style="margin: 1rem 0;">
+                    <div><strong>Languages:</strong> Python, HTML, CSS</div>
+                    <div><strong>Database:</strong> MySQL</div>
+                    <div><strong>Tools:</strong> SQL plus, VS Code, Microsoft Office (Word, Power point)</div>
+                    <div><strong>Platforms:</strong> Windows</div>
+                </div>
+                <div>
+                    <span class="skill-badge">Python</span>
+                    <span class="skill-badge">HTML/CSS</span>
+                    <span class="skill-badge">MySQL</span>
+                    <span class="skill-badge">VS Code</span>
+                </div>
+            </div>
+            <div class="card animate delay-2">
+                <h3><i class="fas fa-users"></i> Soft Skills</h3>
+                <ul style="margin-top: 1rem; list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color: #6b8c5c;"></i> Team Management</li>
+                    <li><i class="fas fa-check-circle" style="color: #6b8c5c;"></i> Quick Learner</li>
+                    <li><i class="fas fa-check-circle" style="color: #6b8c5c;"></i> Leadership</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Project -->
+        <div class="section-title animate delay-2">📌 Key Project</div>
+        <div class="card project-card animate delay-3">
+            <h3 style="color: var(--accent-moss);">A Deep Learning Based Ensemble Framework for Robust Android Malware Detection</h3>
+            <p style="margin: 10px 0 4px;"><em>Currently working</em></p>
+            <p>This project presents building an AI-powered malware detection system using deep learning and ensemble CNN models. It aims to improve Android threat detection accuracy to <strong>98.65%</strong> by converting app bytecode into image-based features.</p>
+            <div style="margin-top: 12px;">
+                <span class="skill-badge">Deep Learning</span>
+                <span class="skill-badge">CNN Ensemble</span>
+                <span class="skill-badge">Android Security</span>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section-title animate delay-3">🎓 Education</div>
+        <div class="grid-2">
+            <div class="card animate delay-4">
+                <div class="education-item">
+                    <strong>📘 B.Tech in CSE</strong><br>
+                    Siddarth Institute of Engineering and Technology - Puttur<br>
+                    11/2022 – 2026 · CGPA: 8.88
+                </div>
+                <div class="education-item">
+                    <strong>📖 Senior Secondary (Intermediate)</strong><br>
+                    Narayana Junior College - Tirupati<br>
+                    08/2020 – 2022 · Percentage: 80.9%
+                </div>
+                <div class="education-item">
+                    <strong>🏫 Secondary School</strong><br>
+                    Sri Venkateswara Children High school - Tirupati<br>
+                    05/2019 – 2020 · Percentage: 96.6%
+                </div>
+            </div>
+            <!-- extra highlight for achievements -->
+            <div class="card animate delay-4" style="background: #f9faf5;">
+                <h3><i class="fas fa-award"></i> Academic Highlights</h3>
+                <ul style="margin-top: 1rem; padding-left: 1.2rem;">
+                    <li>✨ Consistent academic excellence with 96.6% in Secondary School</li>
+                    <li>✨ Quick learner with leadership experience in team projects</li>
+                    <li>✨ Passionate about AI & cybersecurity research</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-laptop-code"></i> Open to opportunities | Portfolio built with soft colours & animations
+        </div>
+    </div>
+
+    <script>
+        // Because the image URL is not accessible, we show a placeholder and try to load it silently
+        // if you later have a valid image link, you can replace 'profilePhotoContainer' content.
+        // I'll add a mechanism to try and fetch the image (but it will fail if link is broken, which is fine)
+        const imgUrl = "https://res.cloudinary.com/dpy1ec6wb/image/upload/v1750842603/WhatsApp_Image_2025-06-25_at_2.38.51_PM_nuf4ob.jpg";
+        const container = document.getElementById("profilePhotoContainer");
+        
+        // try to load image, but if error, keep the icon (user-friendly)
+        const testImg = new Image();
+        testImg.onload = function() {
+            container.innerHTML = `<img src="${imgUrl}" alt="Thejasri profile">`;
+        };
+        testImg.onerror = function() {
+            console.log("Profile image not accessible – using placeholder icon.");
+            // keep the <i> icon that is already there.
+        };
+        testImg.src = imgUrl;
+    </script>
+</body>
+</html>
